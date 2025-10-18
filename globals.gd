@@ -17,9 +17,9 @@ enum Result {
 }
 
 class Cell:
-	var pos: Vector2 = Vector2.ZERO
+	var pos: Vector2i = Vector2i.ZERO
 	var type: Type = Type.EMPTY
 	var parent: int = -1
 	
-	func _init(position: Vector2) -> void:
+	func _init(position: Vector2i) -> void:
 		self.pos = position

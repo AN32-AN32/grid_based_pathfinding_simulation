@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://cwat256r8sgwu"]
+[gd_scene load_steps=6 format=3 uid="uid://cwat256r8sgwu"]
 
 [ext_resource type="Script" uid="uid://kemiwl6s5nnf" path="res://map.gd" id="1_13jh8"]
 [ext_resource type="Script" uid="uid://bs22yqmm50pxv" path="res://bfs.gd" id="2_ecr60"]
+[ext_resource type="Texture2D" uid="uid://bupd3pup4q8lw" path="res://White-Icon/Pause.png" id="3_ja1sx"]
+[ext_resource type="Texture2D" uid="uid://6iw4ofuj8n55" path="res://White-Icon/Play.png" id="4_vg6is"]
+[ext_resource type="Texture2D" uid="uid://c1w0qqng0q3v" path="res://White-Icon/Repeat-Right.png" id="5_u3qx1"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 
@@ -20,7 +23,7 @@ layout_mode = 2
 
 [node name="map" type="Node2D" parent="HSplitContainer/PanelContainer"]
 script = ExtResource("1_13jh8")
-anim_speed = 10.0
+anim_speed = 1.0
 
 [node name="BFS" type="Node2D" parent="HSplitContainer/PanelContainer/map"]
 script = ExtResource("2_ecr60")
@@ -57,16 +60,52 @@ min_value = 1.0
 max_value = 800.0
 value = 1.0
 
-[node name="Start_Button" type="Button" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer"]
 layout_mode = 2
+alignment = 1
+
+[node name="Play" type="Button" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(20, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("4_vg6is")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Pause" type="Button" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(20, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("3_ja1sx")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Restart" type="Button" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(20, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("5_u3qx1")
+icon_alignment = 1
+expand_icon = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Start_Button" type="Button" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "START"
 
-[node name="Stop_Button" type="Button" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer"]
+[node name="Stop_Button" type="Button" parent="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "STOP"
 
 [connection signal="drag_ended" from="HSplitContainer" to="HSplitContainer/PanelContainer/map" method="_on_h_split_container_drag_ended"]
 [connection signal="drag_started" from="HSplitContainer" to="HSplitContainer/PanelContainer/map" method="_on_h_split_container_drag_started"]
 [connection signal="value_changed" from="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/grid_size_hbox/MarginContainer2/grid_size_slider" to="HSplitContainer/PanelContainer/map" method="_on_grid_size_slider_value_changed"]
-[connection signal="pressed" from="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/Start_Button" to="HSplitContainer/PanelContainer/map" method="_on_start_button_pressed"]
-[connection signal="pressed" from="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/Stop_Button" to="HSplitContainer/PanelContainer/map" method="_on_stop_button_pressed"]
+[connection signal="pressed" from="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/Play" to="HSplitContainer/PanelContainer/map" method="_on_play_pressed"]
+[connection signal="pressed" from="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/Pause" to="HSplitContainer/PanelContainer/map" method="_on_pause_pressed"]
+[connection signal="pressed" from="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/Restart" to="HSplitContainer/PanelContainer/map" method="_on_restart_pressed"]
+[connection signal="pressed" from="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/Start_Button" to="HSplitContainer/PanelContainer/map" method="_on_start_button_pressed"]
+[connection signal="pressed" from="HSplitContainer/PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer/Stop_Button" to="HSplitContainer/PanelContainer/map" method="_on_stop_button_pressed"]
